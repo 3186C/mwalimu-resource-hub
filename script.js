@@ -4,8 +4,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const resourceArea = document.getElementById("resourceArea");
 
+  // Run only on the three resource pages.
   if (!resourceArea) return;
 
+  // RESOURCE DATABASE
+  // Add actual uploaded resources here later.
   const resources = [
     {
       type: "Schemes of Work",
@@ -18,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
+  // LEARNING AREAS: PP1 TO GRADE 9
   const learningAreas = {
     "PP1": [
       "Language Activities",
@@ -92,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ]
   };
 
+  // GRADE 10 PATHWAYS
   const grade10Subjects = {
     "STEM": [
       "Advanced Mathematics", "Biology", "Chemistry",
@@ -119,14 +124,12 @@ document.addEventListener("DOMContentLoaded", () => {
     "Grade 10"
   ];
 
-  // OPEN A RESOURCE CATEGORY
-  window.showResources = function(type) {
-
+  // DISPLAY RESOURCE SEARCH
+  function showResources(type) {
     window.currentResourceType = type;
 
     resourceArea.innerHTML = `
       <div class="resource-search-panel">
-
         <h2>${type}</h2>
 
         <div class="resource-controls">
@@ -134,13 +137,13 @@ document.addEventListener("DOMContentLoaded", () => {
           <label for="gradeSelect">Grade</label>
           <select id="gradeSelect" class="resource-select">
             <option value="">Choose Grade</option>
-            ${grades.map(g =>
-              `<option value="${g}">${g}</option>`
+            ${grades.map(grade =>
+              `<option value="${grade}">${grade}</option>`
             ).join("")}
           </select>
 
           <div id="pathwayContainer" hidden>
-            <label for="pathwaySelect">Pathway</label>
+            <label for="pathwaySelect">Grade 10 Pathway</label>
             <select id="pathwaySelect" class="resource-select">
               <option value="">Choose Pathway</option>
               <option value="STEM">STEM</option>
@@ -151,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </select>
           </div>
 
-          <label for="subjectSelect">Learning Area</label>
+          <label for="subjectSelect">Learning Area / Subject</label>
           <select id="subjectSelect" class="resource-select" disabled>
             <option value="">Choose Learning Area</option>
           </select>
@@ -180,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const subjectSelect = document.getElementById("subjectSelect");
     const pathwayContainer = document.getElementById("pathwayContainer");
 
+    // FILL SUBJECT SELECTOR
     function populateSubjects(subjects) {
       subjectSelect.innerHTML =
         '<option value="">Choose Learning Area</option>' +
@@ -190,66 +194,84 @@ document.addEventListener("DOMContentLoaded", () => {
       subjectSelect.disabled = subjects.length === 0;
     }
 
+    // WHEN GRADE CHANGES
     gradeSelect.addEventListener("change", () => {
       subjectSelect.innerHTML =
         '<option value="">Choose Learning Area</option>';
+
       subjectSelect.disabled = true;
       pathwaySelect.value = "";
 
-      pathwayContainer.hidden = gradeSelect.value !== "Grade 10";
+      pathwayContainer.hidden =
+        gradeSelect.value !== "Grade 10";
 
       if (gradeSelect.value !== "Grade 10") {
-        populateSubjects(learningAreas[gradeSelect.value] || []);
+        populateSubjects(
+          learningAreas[gradeSelect.value] || []
+        );
       }
     });
 
+    // WHEN GRADE 10 PATHWAY CHANGES
     pathwaySelect.addEventListener("change", () => {
-      populateSubjects(grade10Subjects[pathwaySelect.value] || []);
+      populateSubjects(
+        grade10Subjects[pathwaySelect.value] || []
+      );
     });
 
+    // SEARCH BUTTON
     document.getElementById("searchButton")
       .addEventListener("click", searchResources);
-  };
+  }
 
-  // SEARCH
+  // SEARCH RESOURCES
   function searchResources() {
     const grade = document.getElementById("gradeSelect").value;
     const subject = document.getElementById("subjectSelect").value;
     const term = document.getElementById("termSelect").value;
-    const pathway = document.getElementById("pathwaySelect")?.value || "";
+    const pathway = document.getElementById("pathwaySelect").value;
     const results = document.getElementById("results");
 
     if (!grade || !subject || !term) {
-      results.innerHTML = "<p>Please complete all selections.</p>";
+      results.innerHTML =
+        "<p>Please select your grade, learning area and term.</p>";
       return;
     }
 
     if (grade === "Grade 10" && !pathway) {
-      results.innerHTML = "<p>Please choose a pathway.</p>";
+      results.innerHTML =
+        "<p>Please select your Grade 10 pathway.</p>";
       return;
     }
 
-    const matches = resources.filter(r =>
-      r.type === window.currentResourceType &&
-      r.grade === grade &&
-      r.subject === subject &&
-      r.term === term &&
-      (grade !== "Grade 10" || !r.pathway || r.pathway === pathway)
+    const matches = resources.filter(resource =>
+      resource.type === window.currentResourceType &&
+      resource.grade === grade &&
+      resource.subject === subject &&
+      resource.term === term &&
+      (
+        grade !== "Grade 10" ||
+        !resource.pathway ||
+        resource.pathway === pathway
+      )
     );
 
-    results.innerHTML = matches.length
-      ? matches.map(r => `
-          <div class="resource-card">
-            <h3>${r.title}</h3>
-            <p>${r.grade} | ${r.subject} | ${r.term}</p>
-            <p>${r.year}</p>
-            <a href="${r.link}">Download Resource</a>
-          </div>
-        `).join("")
-      : "<p>No resources available yet.</p>";
+    if (matches.length > 0) {
+      results.innerHTML = matches.map(resource => `
+        <div class="resource-card">
+          <h3>${resource.title}</h3>
+          <p>${resource.grade} | ${resource.subject} | ${resource.term}</p>
+          <p>${resource.year}</p>
+          <a href="${resource.link}">Download Resource</a>
+        </div>
+      `).join("");
+    } else {
+      results.innerHTML =
+        "<p>No resources uploaded yet. Check back soon!</p>";
+    }
   }
 
-  // AUTOMATIC PAGE LOADING
+  // AUTOMATIC PAGE DETECTION
   const page = window.location.pathname.split("/").pop();
 
   const pageTypes = {
@@ -259,7 +281,6 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   if (pageTypes[page]) {
-    window.showResources(pageTypes[page]);
+    showResources(pageTypes[page]);
   }
-
 });
