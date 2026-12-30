@@ -362,6 +362,6 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   if (pageTypes[page]) {
-    showResources(pageTypes[page]);
+    window.showResources(pageTypes[page]);
   }
 });
