@@ -10,14 +10,92 @@ document.addEventListener("DOMContentLoaded", () => {
   // =====================================
 
   const resources = [
+
+    // SCHEMES OF WORK
+
     {
       type: "Schemes of Work",
-      grade: "Grade 9",
-      subject: "Mathematics",
+      grade: "Grade 1",
+      subject: "English",
       year: "2027",
-      title: "Grade 9 Mathematics Scheme of Work",
-      link: "#"
+      title: "Grade 1 English Scheme of Work",
+      link: "https://docs.google.com/document/d/1-efhJ353KvCaGcPl4dE__12ABMnDTmIY/edit"
+    },
+    {
+      type: "Schemes of Work",
+      grade: "Grade 3",
+      subject: "Creative Activities",
+      year: "2027",
+      title: "Grade 3 Creative Activities Scheme of Work",
+      link: "https://docs.google.com/document/d/19wmdjVTK9f62KKX5B183mGxchRBx7gu7/edit"
+    },
+    {
+      type: "Schemes of Work",
+      grade: "Grade 5",
+      subject: "Creative Arts",
+      year: "2027",
+      title: "Grade 5 Creative Arts Scheme of Work",
+      link: "https://docs.google.com/document/d/1IMkOfDx9HSNX7STgS92WtzUPyZbjAPTa/edit"
+    },
+    {
+      type: "Schemes of Work",
+      grade: "Grade 6",
+      subject: "Social Studies",
+      year: "2027",
+      title: "Grade 6 Social Studies Scheme of Work",
+      link: "https://drive.google.com/file/d/1ZzzCHwMN8xtaLvDMreqYVn2zioZAp19q/view"
+    },
+    {
+      type: "Schemes of Work",
+      grade: "Grade 8",
+      subject: "All Learning Areas",
+      year: "2027",
+      title: "Grade 8 Scheme of Work",
+      link: "https://drive.google.com/open?id=1CnV1I7FaDUXwKHK3G8zb4we1bCLaWAaI"
+    },
+
+    // LESSON PLANS
+
+    {
+      type: "Lesson Plans",
+      grade: "Grade 1",
+      subject: "All Learning Areas",
+      year: "2027",
+      title: "Grade 1 Lesson Plan",
+      link: "https://docs.google.com/document/d/1PTKim2jXYyjJmyB_opTJqF8ycOdec_N5/edit"
+    },
+    {
+      type: "Lesson Plans",
+      grade: "Grade 4",
+      subject: "All Learning Areas",
+      year: "2027",
+      title: "Grade 4 Lesson Plan",
+      link: "https://docs.google.com/document/d/1mAKpw2Yhjor3YuTn2VuScb-d8WUQeAbg/edit"
+    },
+
+    // GRADE 1 TO GRADE 7 LESSON PLAN COLLECTION
+
+    ...["Grade 1", "Grade 2", "Grade 3", "Grade 4",
+       "Grade 5", "Grade 6", "Grade 7"].map(grade => ({
+      type: "Lesson Plans",
+      grade: grade,
+      subject: "All Learning Areas",
+      year: "2027",
+      title: `${grade} Lesson Plans Collection`,
+      link: "https://docs.google.com/document/d/1PgsWJTKND4O1erzw9PayVJuIJN_DbGTN/edit"
+    })),
+
+    // EXAMS
+
+    {
+      type: "Exams",
+      grade: "PP2",
+      subject: "All Learning Areas",
+      year: "2027",
+      title: "PP2 Examination Papers",
+      link: "https://docs.google.com/document/d/1PgsWJTKND4O1erzw9PayVJuIJN_DbGTN/edit"
     }
+
   ];
 
   // =====================================
@@ -239,9 +317,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const matches = resources.filter(resource =>
       resource.type === window.currentResourceType &&
       resource.grade === grade &&
-      resource.subject === subject &&
+      (
+        resource.subject === subject ||
+        resource.subject === "All Learning Areas"
+      ) &&
       (
         resource.type === "Schemes of Work" ||
+        !resource.term ||
         resource.term === term
       ) &&
       (
