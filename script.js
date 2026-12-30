@@ -3,36 +3,36 @@ document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
   const resourceArea = document.getElementById("resourceArea");
-
-  // Run only on the three resource pages.
   if (!resourceArea) return;
 
+  // =====================================
   // RESOURCE DATABASE
-  // Add actual uploaded resources here later.
+  // =====================================
+
   const resources = [
     {
       type: "Schemes of Work",
       grade: "Grade 9",
       subject: "Mathematics",
-      term: "Term 1",
       year: "2027",
       title: "Grade 9 Mathematics Scheme of Work",
       link: "#"
     }
   ];
 
-  // LEARNING AREAS: PP1 TO GRADE 9
+  // =====================================
+  // LEARNING AREAS
+  // =====================================
+
   const learningAreas = {
     "PP1": [
-      "Language Activities",
-      "Mathematical Activities",
+      "Language Activities", "Mathematical Activities",
       "Environmental Activities",
       "Psychomotor and Creative Activities",
       "Religious Education Activities"
     ],
     "PP2": [
-      "Language Activities",
-      "Mathematical Activities",
+      "Language Activities", "Mathematical Activities",
       "Environmental Activities",
       "Psychomotor and Creative Activities",
       "Religious Education Activities"
@@ -96,7 +96,10 @@ document.addEventListener("DOMContentLoaded", () => {
     ]
   };
 
+  // =====================================
   // GRADE 10 PATHWAYS
+  // =====================================
+
   const grade10Subjects = {
     "STEM": [
       "Advanced Mathematics", "Biology", "Chemistry",
@@ -117,14 +120,15 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const grades = [
-    "PP1", "PP2",
-    "Grade 1", "Grade 2", "Grade 3",
-    "Grade 4", "Grade 5", "Grade 6",
-    "Grade 7", "Grade 8", "Grade 9",
-    "Grade 10"
+    "PP1", "PP2", "Grade 1", "Grade 2", "Grade 3",
+    "Grade 4", "Grade 5", "Grade 6", "Grade 7",
+    "Grade 8", "Grade 9", "Grade 10"
   ];
 
-  // DISPLAY RESOURCE SEARCH
+  // =====================================
+  // DISPLAY RESOURCE PAGE
+  // =====================================
+
   function showResources(type) {
     window.currentResourceType = type;
 
@@ -137,9 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <label for="gradeSelect">Grade</label>
           <select id="gradeSelect" class="resource-select">
             <option value="">Choose Grade</option>
-            ${grades.map(grade =>
-              `<option value="${grade}">${grade}</option>`
-            ).join("")}
+            ${grades.map(g => `<option value="${g}">${g}</option>`).join("")}
           </select>
 
           <div id="pathwayContainer" hidden>
@@ -148,9 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <option value="">Choose Pathway</option>
               <option value="STEM">STEM</option>
               <option value="Social Sciences">Social Sciences</option>
-              <option value="Arts and Sports Science">
-                Arts and Sports Science
-              </option>
+              <option value="Arts and Sports Science">Arts and Sports Science</option>
             </select>
           </div>
 
@@ -183,18 +183,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const subjectSelect = document.getElementById("subjectSelect");
     const pathwayContainer = document.getElementById("pathwayContainer");
 
-    // FILL SUBJECT SELECTOR
     function populateSubjects(subjects) {
       subjectSelect.innerHTML =
         '<option value="">Choose Learning Area</option>' +
-        subjects.map(subject =>
-          `<option value="${subject}">${subject}</option>`
-        ).join("");
+        subjects.map(s => `<option value="${s}">${s}</option>`).join("");
 
       subjectSelect.disabled = subjects.length === 0;
     }
 
-    // WHEN GRADE CHANGES
     gradeSelect.addEventListener("change", () => {
       subjectSelect.innerHTML =
         '<option value="">Choose Learning Area</option>';
@@ -202,29 +198,25 @@ document.addEventListener("DOMContentLoaded", () => {
       subjectSelect.disabled = true;
       pathwaySelect.value = "";
 
-      pathwayContainer.hidden =
-        gradeSelect.value !== "Grade 10";
+      pathwayContainer.hidden = gradeSelect.value !== "Grade 10";
 
       if (gradeSelect.value !== "Grade 10") {
-        populateSubjects(
-          learningAreas[gradeSelect.value] || []
-        );
+        populateSubjects(learningAreas[gradeSelect.value] || []);
       }
     });
 
-    // WHEN GRADE 10 PATHWAY CHANGES
     pathwaySelect.addEventListener("change", () => {
-      populateSubjects(
-        grade10Subjects[pathwaySelect.value] || []
-      );
+      populateSubjects(grade10Subjects[pathwaySelect.value] || []);
     });
 
-    // SEARCH BUTTON
     document.getElementById("searchButton")
       .addEventListener("click", searchResources);
   }
 
+  // =====================================
   // SEARCH RESOURCES
+  // =====================================
+
   function searchResources() {
     const grade = document.getElementById("gradeSelect").value;
     const subject = document.getElementById("subjectSelect").value;
@@ -248,7 +240,10 @@ document.addEventListener("DOMContentLoaded", () => {
       resource.type === window.currentResourceType &&
       resource.grade === grade &&
       resource.subject === subject &&
-      resource.term === term &&
+      (
+        resource.type === "Schemes of Work" ||
+        resource.term === term
+      ) &&
       (
         grade !== "Grade 10" ||
         !resource.pathway ||
@@ -260,9 +255,10 @@ document.addEventListener("DOMContentLoaded", () => {
       results.innerHTML = matches.map(resource => `
         <div class="resource-card">
           <h3>${resource.title}</h3>
-          <p>${resource.grade} | ${resource.subject} | ${resource.term}</p>
-          <p>${resource.year}</p>
-          <a href="${resource.link}">Download Resource</a>
+          <p>${resource.grade} | ${resource.subject} | ${term}</p>
+          <p>${resource.year || ""}</p>
+          <a href="${resource.link}" target="_blank"
+             rel="noopener noreferrer">Download Resource</a>
         </div>
       `).join("");
     } else {
@@ -271,7 +267,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // =====================================
   // AUTOMATIC PAGE DETECTION
+  // =====================================
+
   const page = window.location.pathname.split("/").pop();
 
   const pageTypes = {
