@@ -20,7 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
-  window.showResources = function(type) {
+window.showResources = function(type) {
+    window.currentResourceType = type;
 
     if (!resourceArea) return;
 
