@@ -133,4 +133,74 @@ footer {
     font-size: 52px;
   }
 }
+/* =================================
+   RESOURCE SEARCH FORM
+================================= */
+
+.resource-search-panel {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.resource-search-panel h2 {
+  color: #123b65;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+.resource-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resource-controls label {
+  display: block;
+  font-weight: 600;
+  color: #26384a;
+  margin-top: 8px;
+}
+
+.resource-select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.resource-search-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #123b65;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.resource-search-button:hover {
+  background: #1d568b;
+}
+
+.resource-results {
+  margin-top: 25px;
+}
+
+.resource-card {
+  padding: 18px;
+  margin-top: 15px;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+}
+
 
